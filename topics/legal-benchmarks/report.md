@@ -86,10 +86,10 @@ LLM은 과제마다 학습하지 않고 지시문으로 문제를 풉니다. 202
 | 한계 | 지적한 연구 | 다룬 방법 | 풀린 만큼 | 남은 것 |
 | --- | --- | --- | --- | --- |
 | 결과의 유출 | [Aletras 외 2016, Case structure](https://doi.org/10.7717/peerj-cs.93) | 유출 표현을 지우고 다시 학습 [Watson 외 2026, 3.4절](https://arxiv.org/abs/2607.04261) | 유출의 크기를 잴 수 있게 됨 | 판결 전 서류로 만든 큰 자료 |
-| 외운 답 | LawBench가 한 모델의 97.59점을 의심 [LawBench, 4.3절](https://arxiv.org/abs/2309.16289) | 법과 사건의 숫자를 바꿈 [Kordjamshidi 외 2026, Table 8](https://arxiv.org/abs/2605.16052) | 수치 추론 함의 문항에 직접 답할 때 GPT-5는 98에서 73, GPT-4.1은 80에서 84 | 하락 가운데 외운 법의 몫 |
+| 외운 답 | LawBench가 한 모델의 97.59점을 의심 [LawBench, 4.4절](https://arxiv.org/abs/2309.16289) | 법과 사건의 숫자를 바꿈 [Kordjamshidi 외 2026, Table 8](https://arxiv.org/abs/2605.16052) | 수치 추론 함의 문항에 직접 답할 때 GPT-5는 98에서 73, GPT-4.1은 80에서 84 | 하락 가운데 외운 법의 몫 |
 | 객관식의 단서 | [Ovcharov 2026, Table 3](https://arxiv.org/abs/2608.15428) | 서술형과 루브릭 | 보기만 준 점수로 단서의 크기를 잼 | 더 강한 모델에 다시 뚫림 |
 | 맞은 답과 틀린 근거 | [Magesh 외 2024, 4절](https://arxiv.org/abs/2405.20362) | 모든 기준과 인용을 통과해야 인정 [Legal Research Bench, 5절](https://arxiv.org/abs/2610.00609) | 가장 나은 에이전트 42.9% | 근거를 사람이 확인하는 비용 |
-| 채점의 믿음 | LawBench가 ROUGE-L의 한계를 적음 [LawBench, 5절](https://arxiv.org/abs/2309.16289) | 전문가 루브릭과 LLM 채점 [PRBench, Table 3](https://arxiv.org/abs/2511.11562) | 잘게 나눈 항목은 전문가와 비슷 | 실제 사건의 답안, 옹호할 수 있는 다른 답 |
+| 채점의 믿음 | LawBench가 ROUGE-L의 한계를 적음 [LawBench, Limitations](https://arxiv.org/abs/2309.16289) | 전문가 루브릭과 LLM 채점 [PRBench, Table 3](https://arxiv.org/abs/2511.11562) | 잘게 나눈 항목은 전문가와 비슷 | 실제 사건의 답안, 옹호할 수 있는 다른 답 |
 | 바뀌는 법 | [LawShift, 1절](https://proceedings.neurips.cc/paper_files/paper/2025/file/adf82a0a1d52d93961476458b9566a2b-Paper-Datasets_and_Benchmarks_Track.pdf) | 날짜에 맞는 판본을 찾아 줌 [Prior 외 2026, Table 1](https://arxiv.org/abs/2605.23497) | 독일 법에서 결론의 만점이 83% 이상 | 추론의 만점은 절반 안팎 |
 | 나라마다 다른 법 | [LEXTREME, Limitations](https://arxiv.org/abs/2301.13126) | 같은 사실을 세 나라의 법으로 물음 [CrossLex, Table 2](https://arxiv.org/abs/2608.01292) | 세 결론의 묶음은 98.1% | 결론마다 나라를 이으면 43.7% |
 | 전문가의 비용 | [CUAD, 1절](https://arxiv.org/abs/2103.06268) | LLM 초안을 전문가가 고침 [KoBLEX, Table 7](https://arxiv.org/abs/2509.01324) | 초안 3,035개에서 226개를 남김 | 버린 초안이 많음 |
