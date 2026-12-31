@@ -66,7 +66,7 @@
         const text = document.createElement("p");
         text.textContent = studies || (state === "맞지 않음"
           ? "이 능력을 이 방법으로 재는 것은 어울리지 않습니다."
-          : "부록의 검색식으로 찾지 못했습니다.");
+          : "우리의 검색으로 찾지 못했습니다.");
         detail.replaceChildren(title, text);
         button.closest(".gap-row").after(detail);
       });
