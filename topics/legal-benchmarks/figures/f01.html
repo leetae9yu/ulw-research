@@ -1,0 +1,302 @@
+<figure class="fig f01">
+<style>
+.f01,
+.f01 * {
+  box-sizing: border-box;
+}
+.f01 {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.f01 .f01-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.f01 .f01-step {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+.f01 .f01-track {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.f01 .f01-stem {
+  width: 2px;
+  height: 5px;
+  flex: 0 0 5px;
+  background: var(--hairline);
+}
+.f01 .f01-step:first-child .f01-stem {
+  visibility: hidden;
+}
+.f01 .f01-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  background: var(--link);
+}
+.f01 .f01-line {
+  width: 2px;
+  flex: 1 1 auto;
+  background: var(--hairline);
+}
+.f01 .f01-step:last-child .f01-line {
+  visibility: hidden;
+}
+.f01 .f01-head,
+.f01 .f01-driver,
+.f01 .f01-examples,
+.f01 .f01-limit {
+  grid-column: 2;
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.f01 .f01-head {
+  padding: 0 0 8px;
+}
+.f01 .f01-period {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.f01 .f01-era {
+  margin-top: 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+}
+.f01 .f01-driver {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 0;
+  background: var(--surface);
+}
+.f01 .f01-examples {
+  padding: 6px 0 8px;
+  border-top: 1px solid var(--hairline);
+}
+.f01 .f01-limit {
+  padding: 6px 0 22px;
+  border-top: 1px solid var(--hairline);
+}
+.f01 .f01-step:last-child .f01-limit {
+  padding-bottom: 0;
+}
+.f01 .f01-label {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.f01 .f01-driver .f01-label {
+  color: var(--link);
+}
+.f01 .f01-val {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.f01 .f01-cap {
+  margin: 16px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (min-width: 48em) {
+  .f01 .f01-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto;
+  }
+  .f01 .f01-step {
+    grid-row: 1 / span 5;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    column-gap: 0;
+  }
+  .f01 .f01-track {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 12px;
+  }
+  .f01 .f01-stem {
+    display: none;
+  }
+  .f01 .f01-line {
+    width: auto;
+    height: 2px;
+    flex: 1 1 auto;
+  }
+  .f01 .f01-head {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 0 12px 10px 0;
+  }
+  .f01 .f01-driver {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 12px 10px 0;
+    padding: 8px 9px;
+  }
+  .f01 .f01-examples {
+    grid-column: 1;
+    grid-row: 4;
+    margin-right: 12px;
+    padding: 8px 0 10px;
+  }
+  .f01 .f01-limit {
+    grid-column: 1;
+    grid-row: 5;
+    margin-right: 12px;
+    padding: 8px 0 0;
+  }
+  .f01 .f01-step:last-child .f01-head {
+    padding-right: 0;
+  }
+  .f01 .f01-step:last-child .f01-driver,
+  .f01 .f01-step:last-child .f01-examples,
+  .f01 .f01-step:last-child .f01-limit {
+    margin-right: 0;
+  }
+}
+</style>
+<ol class="f01-list">
+  <li class="f01-step">
+    <div class="f01-track" aria-hidden="true">
+      <div class="f01-stem"></div>
+      <div class="f01-dot"></div>
+      <div class="f01-line"></div>
+    </div>
+    <div class="f01-head">
+      <div class="f01-period">1950년대 말~2000년대</div>
+      <div class="f01-era">규칙과 논증</div>
+    </div>
+    <div class="f01-driver">
+      <div class="f01-label">바꾼 힘</div>
+      <div class="f01-val">손으로 옮긴 규칙과 사건</div>
+    </div>
+    <div class="f01-examples">
+      <div class="f01-label">예</div>
+      <div class="f01-val">HYPO, CATO</div>
+    </div>
+    <div class="f01-limit">
+      <div class="f01-label">드러난 한계</div>
+      <div class="f01-val">지식을 손으로 옮기는 부담</div>
+    </div>
+  </li>
+  <li class="f01-step">
+    <div class="f01-track" aria-hidden="true">
+      <div class="f01-stem"></div>
+      <div class="f01-dot"></div>
+      <div class="f01-line"></div>
+    </div>
+    <div class="f01-head">
+      <div class="f01-period">2010년대 중반</div>
+      <div class="f01-era">공개 판결과 분류</div>
+    </div>
+    <div class="f01-driver">
+      <div class="f01-label">바꾼 힘</div>
+      <div class="f01-val">공개된 판결 자료, 언어 처리 기술</div>
+    </div>
+    <div class="f01-examples">
+      <div class="f01-label">예</div>
+      <div class="f01-val">유럽인권재판소 예측, COLIEE</div>
+    </div>
+    <div class="f01-limit">
+      <div class="f01-label">드러난 한계</div>
+      <div class="f01-val">판결문에 남은 결과의 흔적</div>
+    </div>
+  </li>
+  <li class="f01-step">
+    <div class="f01-track" aria-hidden="true">
+      <div class="f01-stem"></div>
+      <div class="f01-dot"></div>
+      <div class="f01-line"></div>
+    </div>
+    <div class="f01-head">
+      <div class="f01-period">2018~2022</div>
+      <div class="f01-era">신경망과 큰 라벨 자료</div>
+    </div>
+    <div class="f01-driver">
+      <div class="f01-label">바꾼 힘</div>
+      <div class="f01-val">사전 학습 모델, 큰 공개 자료</div>
+    </div>
+    <div class="f01-examples">
+      <div class="f01-label">예</div>
+      <div class="f01-val">CAIL2018, CUAD, LexGLUE, LBOX OPEN</div>
+    </div>
+    <div class="f01-limit">
+      <div class="f01-label">드러난 한계</div>
+      <div class="f01-val">자료의 유출</div>
+    </div>
+  </li>
+  <li class="f01-step">
+    <div class="f01-track" aria-hidden="true">
+      <div class="f01-stem"></div>
+      <div class="f01-dot"></div>
+      <div class="f01-line"></div>
+    </div>
+    <div class="f01-head">
+      <div class="f01-period">2023~2024</div>
+      <div class="f01-era">LLM과 시험</div>
+    </div>
+    <div class="f01-driver">
+      <div class="f01-label">바꾼 힘</div>
+      <div class="f01-val">지시문만으로 푸는 모델</div>
+    </div>
+    <div class="f01-examples">
+      <div class="f01-label">예</div>
+      <div class="f01-val">LegalBench, LawBench, LexEval, KBL</div>
+    </div>
+    <div class="f01-limit">
+      <div class="f01-label">드러난 한계</div>
+      <div class="f01-val">외운 답, 지어낸 판례</div>
+    </div>
+  </li>
+  <li class="f01-step">
+    <div class="f01-track" aria-hidden="true">
+      <div class="f01-stem"></div>
+      <div class="f01-dot"></div>
+      <div class="f01-line"></div>
+    </div>
+    <div class="f01-head">
+      <div class="f01-period">2025~2026</div>
+      <div class="f01-era">과정과 근거의 채점</div>
+    </div>
+    <div class="f01-driver">
+      <div class="f01-label">바꾼 힘</div>
+      <div class="f01-val">추론 모델, 도구를 쓰는 에이전트, LLM 채점</div>
+    </div>
+    <div class="f01-examples">
+      <div class="f01-label">예</div>
+      <div class="f01-val">LEXam, PRBench, Legal Research Bench, NitiBench+</div>
+    </div>
+    <div class="f01-limit">
+      <div class="f01-label">드러난 한계</div>
+      <div class="f01-val">채점을 믿을 수 있는가</div>
+    </div>
+  </li>
+</ol>
+<figcaption class="f01-cap">시대는 서로 겹칩니다.</figcaption>
+</figure>

@@ -1,0 +1,27 @@
+<figure class="fig f06">
+<style>
+.f06,.f06 *{box-sizing:border-box}
+.f06{color:var(--ink);font-size:15px;line-height:1.5}
+.f06 .p{border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.f06 .p+.p{margin-top:var(--s-6)}
+.f06 .h{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--hairline);color:var(--ink-2);font-size:14px;line-height:1.45}
+.f06 .r{display:grid;grid-template-columns:minmax(0,1fr);gap:.375rem;padding:.75rem 0;border-bottom:1px solid var(--hairline)}
+.f06 .r:last-child{border-bottom:0}
+.f06 .l{overflow-wrap:break-word;line-height:1.45}
+.f06 .s{display:block;color:var(--ink-2);font-size:14px}
+.f06 .bs{display:grid;gap:4px;min-width:0}
+.f06 .b{display:grid;grid-template-columns:var(--nw,0) minmax(0,1fr);align-items:center}
+.f06 .n{color:var(--ink-2);font-size:14px;line-height:1.45}
+.f06 .t{display:flex;align-items:center;min-height:1.75rem;background:var(--surface);border-left:1px solid var(--ink-2)}
+.f06 .f{flex:0 0 auto;align-self:stretch;background:var(--ink-2)}
+.f06 .on .f{background:var(--link)}
+.f06 .v{flex:0 0 auto;padding:.125rem .5rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f06 .in{display:flex;align-items:center;justify-content:flex-end}
+.f06 .in .v{color:var(--canvas)}
+.f06 figcaption{margin-top:.625rem;color:var(--ink-2);font-size:14px;line-height:1.5}
+@media (min-width:48em){.f06 .r{grid-template-columns:15.5rem minmax(0,1fr);gap:1rem;align-items:center;padding:.625rem 0}}
+</style>
+<div class="p" style="--nw:5.25rem"><div class="h"><span>루브릭 항목의 일치도</span><span>카파 계수, 막대 끝 1</span></div><div class="r"><div class="l">PRBench</div><div class="bs"><div class="b on"><span class="n">LLM</span><div class="t"><div class="f" style="width:60.30%" aria-hidden="true"></div><span class="v">0.603</span></div></div><div class="b"><span class="n">전문가끼리</span><div class="t"><div class="f" style="width:58.90%" aria-hidden="true"></div><span class="v">0.589</span></div></div></div></div><div class="r"><div class="l">Legal Research Bench<span class="s">변호사 다수결과의 일치</span></div><div class="bs"><div class="b on"><span class="n">LLM</span><div class="t"><div class="f in" style="width:71.50%"><span class="v">0.715</span></div></div></div><div class="b"><span class="n">변호사</span><div class="t"><div class="f" style="width:64.40%" aria-hidden="true"></div><span class="v">0.644</span></div></div></div></div><div class="r"><div class="l">LexRubric</div><div class="bs"><div class="b on"><span class="n">LLM</span><div class="t"><div class="f" style="width:58.90%" aria-hidden="true"></div><span class="v">0.589</span></div></div></div></div></div>
+<div class="p" style="--nw:0px"><div class="h"><span>LegalScope, 자동 점수와 사람 점수</span><span>상관 계수, 막대 끝 1</span></div><div class="r"><div class="l">시험 답안</div><div class="bs"><div class="b"><span class="n"></span><div class="t"><div class="f in" style="width:91.00%"><span class="v">.910</span></div></div></div></div></div><div class="r"><div class="l">실제 사건 답안</div><div class="bs"><div class="b on"><span class="n"></span><div class="t"><div class="f" style="width:31.20%" aria-hidden="true"></div><span class="v">.312</span></div></div></div></div></div>
+<figcaption>출처 PRBench Table 3, Legal Research Bench 4.2절, LexRubric Table 6, LegalScope Table 9.</figcaption>
+</figure>

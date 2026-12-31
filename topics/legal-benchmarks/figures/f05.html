@@ -1,0 +1,252 @@
+<figure class="fig f05">
+<style>
+.f05,
+.f05 * {
+  box-sizing: border-box;
+}
+.f05 {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.f05 .f05-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.f05 .f05-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.f05 .f05-key-focus {
+  color: var(--link);
+  font-weight: 700;
+  border-bottom: 2px solid var(--link);
+}
+.f05 .f05-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+}
+.f05 .f05-swatch-ok {
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-ink);
+}
+.f05 .f05-swatch-focus {
+  background: var(--link);
+  border: 1px solid var(--link);
+}
+.f05 .f05-swatch-part {
+  background: var(--part-bg);
+  border: 1px solid var(--part-ink);
+}
+.f05 .f05-swatch-no {
+  background: var(--no-bg);
+  border: 1px solid var(--no-ink);
+}
+.f05 .f05-rows {
+  display: flex;
+  flex-direction: column;
+}
+.f05 .f05-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.f05 .f05-model {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--ink);
+}
+.f05 .f05-body {
+  min-width: 0;
+  width: 100%;
+}
+.f05 .f05-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+}
+.f05 .f05-seg {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: 24px;
+}
+.f05 .f05-ok {
+  background: var(--ok-bg);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  border-left: 1px solid var(--hairline);
+}
+.f05 .f05-focus {
+  height: 36px;
+  background: var(--link);
+  color: var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.f05 .f05-part {
+  background: var(--part-bg);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+}
+.f05 .f05-no {
+  background: var(--no-bg);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  border-right: 1px solid var(--hairline);
+}
+.f05 .f05-vals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+.f05 .f05-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.f05 .f05-v {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.f05 .f05-val-focus {
+  color: var(--link);
+  font-weight: 700;
+}
+.f05 .f05-val-focus .f05-v {
+  color: var(--link);
+  font-weight: 700;
+}
+.f05 .f05-cap {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (min-width: 48em) {
+  .f05 .f05-legend {
+    padding-left: calc(7.5rem + 16px);
+  }
+  .f05 .f05-row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0 16px;
+    padding: 16px 0;
+  }
+  .f05 .f05-model {
+    padding-top: 7px;
+  }
+  .f05 .f05-vals {
+    gap: 4px 16px;
+  }
+}
+</style>
+<div class="f05-legend">
+  <div class="f05-key"><span class="f05-swatch f05-swatch-ok"></span><span>답과 근거 모두 맞음</span></div>
+  <div class="f05-key f05-key-focus"><span class="f05-swatch f05-swatch-focus"></span><span>답만 맞음</span></div>
+  <div class="f05-key"><span class="f05-swatch f05-swatch-part"></span><span>근거만 맞음</span></div>
+  <div class="f05-key"><span class="f05-swatch f05-swatch-no"></span><span>둘 다 틀림</span></div>
+</div>
+<div class="f05-rows">
+  <div class="f05-row">
+    <div class="f05-model">Gemma</div>
+    <div class="f05-body">
+      <div class="f05-bar" aria-hidden="true">
+        <div class="f05-seg f05-ok" style="width: 21.6%;"></div>
+        <div class="f05-seg f05-focus" style="width: 42.4%;">42.4</div>
+        <div class="f05-seg f05-part" style="width: 15.2%;"></div>
+        <div class="f05-seg f05-no" style="width: 20.8%;"></div>
+      </div>
+      <div class="f05-vals">
+        <div class="f05-val"><span class="f05-swatch f05-swatch-ok"></span><span>답과 근거 모두 맞음</span><span class="f05-v">21.6</span></div>
+        <div class="f05-val f05-val-focus"><span class="f05-swatch f05-swatch-focus"></span><span>답만 맞음</span><span class="f05-v">42.4</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-part"></span><span>근거만 맞음</span><span class="f05-v">15.2</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-no"></span><span>둘 다 틀림</span><span class="f05-v">20.8</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="f05-row">
+    <div class="f05-model">LLaMA</div>
+    <div class="f05-body">
+      <div class="f05-bar" aria-hidden="true">
+        <div class="f05-seg f05-ok" style="width: 18.5%;"></div>
+        <div class="f05-seg f05-focus" style="width: 27.5%;">27.5</div>
+        <div class="f05-seg f05-part" style="width: 21.7%;"></div>
+        <div class="f05-seg f05-no" style="width: 32.3%;"></div>
+      </div>
+      <div class="f05-vals">
+        <div class="f05-val"><span class="f05-swatch f05-swatch-ok"></span><span>답과 근거 모두 맞음</span><span class="f05-v">18.5</span></div>
+        <div class="f05-val f05-val-focus"><span class="f05-swatch f05-swatch-focus"></span><span>답만 맞음</span><span class="f05-v">27.5</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-part"></span><span>근거만 맞음</span><span class="f05-v">21.7</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-no"></span><span>둘 다 틀림</span><span class="f05-v">32.3</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="f05-row">
+    <div class="f05-model">GPT-4o-mini</div>
+    <div class="f05-body">
+      <div class="f05-bar" aria-hidden="true">
+        <div class="f05-seg f05-ok" style="width: 17.5%;"></div>
+        <div class="f05-seg f05-focus" style="width: 27.0%;">27.0</div>
+        <div class="f05-seg f05-part" style="width: 20.0%;"></div>
+        <div class="f05-seg f05-no" style="width: 35.5%;"></div>
+      </div>
+      <div class="f05-vals">
+        <div class="f05-val"><span class="f05-swatch f05-swatch-ok"></span><span>답과 근거 모두 맞음</span><span class="f05-v">17.5</span></div>
+        <div class="f05-val f05-val-focus"><span class="f05-swatch f05-swatch-focus"></span><span>답만 맞음</span><span class="f05-v">27.0</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-part"></span><span>근거만 맞음</span><span class="f05-v">20.0</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-no"></span><span>둘 다 틀림</span><span class="f05-v">35.5</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="f05-row">
+    <div class="f05-model">Qwen</div>
+    <div class="f05-body">
+      <div class="f05-bar" aria-hidden="true">
+        <div class="f05-seg f05-ok" style="width: 44.8%;"></div>
+        <div class="f05-seg f05-focus" style="width: 24.0%;">24.0</div>
+        <div class="f05-seg f05-part" style="width: 21.0%;"></div>
+        <div class="f05-seg f05-no" style="width: 10.2%;"></div>
+      </div>
+      <div class="f05-vals">
+        <div class="f05-val"><span class="f05-swatch f05-swatch-ok"></span><span>답과 근거 모두 맞음</span><span class="f05-v">44.8</span></div>
+        <div class="f05-val f05-val-focus"><span class="f05-swatch f05-swatch-focus"></span><span>답만 맞음</span><span class="f05-v">24.0</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-part"></span><span>근거만 맞음</span><span class="f05-v">21.0</span></div>
+        <div class="f05-val"><span class="f05-swatch f05-swatch-no"></span><span>둘 다 틀림</span><span class="f05-v">10.2</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption class="f05-cap">대만 변호사시험 형사법, 유효한 응답 전체에 대한 비율(%). 근거가 맞음은 정답 조문을 한 번 이상 댄 것입니다. 출처 Liao 2026, Table 6.</figcaption>
+</figure>

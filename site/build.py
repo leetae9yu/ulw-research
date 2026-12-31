@@ -12,11 +12,19 @@ Usage:
 
 Each page is one self-contained HTML file (inline CSS and JS, no runtime network).
 Folders under topics/ that start with "_" (for example topics/_template) are skipped.
+
+Optional parts of a topic folder:
+    figures/NAME.html   raw HTML or SVG, placed where report.md has a line [[figure:NAME]]
+    files/              copied next to the page for download; [[records:NAME.csv]] also lists
+                        the rows of files/NAME.csv as searchable, foldable records
+    page.css, page.js   added to this page only
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import re
+import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -74,6 +82,9 @@ IDENT_RE = re.compile(
 )
 TEXT_SKIP_TAGS = {"a", "code", "pre", "script", "style", "h1", "h2", "h3", "h4", "button", "svg"}
 IDENT_PARENT_TAGS = {"p", "li", "td"}
+
+EMBED_RE = re.compile(r"^\[\[(figure|records):([A-Za-z0-9_.-]+)\]\]$", re.M)
+RECORD_SUMMARY_COLS = 4
 
 PRIVACY_PATTERNS = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"),
@@ -554,6 +565,42 @@ def fill(template_path: Path, values: dict[str, str]) -> str:
     return page
 
 
+def render_records(path: Path) -> str:
+    """CSV rows as <details>: the first columns form the summary line, the rest unfold."""
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        header, *rows = list(csv.reader(handle))
+    items = []
+    for row in rows:
+        name, *facts = row[:RECORD_SUMMARY_COLS]
+        meta = "".join(f"<span>{esc(value)}</span>" for value in facts)
+        fields = "".join(f"<dt>{esc(key)}</dt><dd>{esc(value)}</dd>"
+                         for key, value in zip(header[RECORD_SUMMARY_COLS:], row[RECORD_SUMMARY_COLS:]))
+        items.append(f'<details class="rec"><summary><b>{esc(name)}</b>{meta}</summary><dl>{fields}</dl></details>')
+    return f'<div class="recs" data-records>{"".join(items)}</div>'
+
+
+def render_embed(topic_dir: Path, kind: str, name: str) -> str:
+    path = topic_dir / (f"figures/{name}.html" if kind == "figure" else f"files/{name}")
+    if not path.is_file():
+        sys.exit(f"build.py: {display_path(path)} not found, used by [[{kind}:{name}]]")
+    return path.read_text(encoding="utf-8") if kind == "figure" else render_records(path)
+
+
+def page_asset(topic: Topic, name: str) -> str:
+    path = TOPICS_DIR / topic.slug / name
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
+
+
+def copy_files(topic: Topic, page_dir: Path) -> None:
+    source = TOPICS_DIR / topic.slug / "files"
+    files = {f.name: f for f in source.iterdir() if f.is_file()} if source.is_dir() else {}
+    for old in page_dir.iterdir():
+        if old.is_file() and old.name != "index.html" and old.name not in files:
+            old.unlink()
+    for name, path in files.items():
+        shutil.copyfile(path, page_dir / name)
+
+
 def render_page(topic: Topic, doc: Doc, content_html: str, sources_html: str) -> str:
     return fill(TEMPLATE_PATH, {
         "TITLE": esc(f"{topic.subtitle} · {topic.title}"),
@@ -562,8 +609,8 @@ def render_page(topic: Topic, doc: Doc, content_html: str, sources_html: str) ->
         "CREATED": topic.created,
         "UPDATED": topic.updated,
         "DESCRIPTION": esc(description_from(topic.summary)),
-        "CSS": compact_css(CSS_PATH.read_text(encoding="utf-8")),
-        "JS": compact_js(JS_PATH.read_text(encoding="utf-8")),
+        "CSS": compact_css(CSS_PATH.read_text(encoding="utf-8") + page_asset(topic, "page.css")),
+        "JS": compact_js(JS_PATH.read_text(encoding="utf-8") + page_asset(topic, "page.js")),
         "TOC": doc.toc_html(),
         "CONTENT": content_html,
         "SOURCES": sources_html,
@@ -628,7 +675,13 @@ def write_checked(path: Path, page: str) -> None:
 
 
 def build_topic(topic: Topic, out_dir: Path) -> Path:
-    text = protect_literal_markup(topic.body)
+    embeds: list[str] = []
+
+    def hold(match: re.Match[str]) -> str:
+        embeds.append(render_embed(TOPICS_DIR / topic.slug, match.group(1), match.group(2)))
+        return f'<div data-embed="{len(embeds) - 1}"></div>'
+
+    text = protect_literal_markup(EMBED_RE.sub(hold, topic.body))
 
     converter = markdown.Markdown(extensions=["tables", "sane_lists", "fenced_code"], output_format="html")
     soup = BeautifulSoup(converter.convert(text), "html.parser")
@@ -640,9 +693,12 @@ def build_topic(topic: Topic, out_dir: Path) -> Path:
     doc.crossref(article)
     doc.mark_identifiers(article)
     content_html = "".join(str(child) for child in article.contents)
+    for index, embed in enumerate(embeds):
+        content_html = content_html.replace(f'<div data-embed="{index}"></div>', embed)
     sources_html = doc.sources_section()
     out_file = out_dir / topic.slug / "index.html"
     write_checked(out_file, render_page(topic, doc, content_html, sources_html))
+    copy_files(topic, out_file.parent)
     print(f"{topic.slug}: {len(doc.toc)} h2 / {sum(len(e.children) for e in doc.toc)} h3, "
           f"{doc.table_count} tables, {len(doc.sources)} sources, {out_file.stat().st_size // 1024} KB")
     return out_file

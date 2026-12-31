@@ -1,0 +1,261 @@
+<figure class="fig f04">
+<style>
+.f04 {
+  margin-left: 0;
+  margin-right: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.f04 * {
+  box-sizing: border-box;
+}
+.f04 .f04-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.f04 .f04-hm,
+.f04 .f04-hv {
+  grid-row: 1;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.f04 .f04-hm {
+  grid-column: 1;
+}
+.f04 .f04-hv {
+  grid-column: 2;
+  text-align: right;
+  white-space: nowrap;
+}
+.f04 .f04-rule {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 1px;
+  background: var(--hairline);
+  margin: 8px 0 14px;
+}
+.f04 .f04-name {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.f04 .f04-val {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  justify-self: end;
+  align-self: baseline;
+}
+.f04 .f04-n1 {
+  grid-column: 1;
+  grid-row: 3;
+}
+.f04 .f04-v1 {
+  grid-column: 2;
+  grid-row: 3;
+}
+.f04 .f04-t1 {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin: 6px 0 16px;
+}
+.f04 .f04-n2 {
+  grid-column: 1;
+  grid-row: 5;
+  font-weight: 600;
+}
+.f04 .f04-v2 {
+  grid-column: 2;
+  grid-row: 5;
+  font-weight: 600;
+}
+.f04 .f04-t2 {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  margin: 6px 0 0;
+}
+.f04 .f04-track {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  background: var(--surface);
+}
+.f04 .f04-zero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+  z-index: 1;
+}
+.f04 .f04-bar {
+  position: relative;
+  height: 100%;
+}
+.f04 .f04-bar-base {
+  width: 20.4%;
+  background: var(--ink-2);
+}
+.f04 .f04-bar-hi {
+  width: 51.5%;
+  background: var(--link);
+}
+.f04 .f04-cut {
+  position: absolute;
+  left: 25%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--canvas);
+  border-left: 2px dashed var(--ink);
+  z-index: 2;
+}
+.f04 .f04-span {
+  display: none;
+}
+.f04 .f04-ref {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 7;
+  padding-top: 10px;
+}
+.f04 .f04-ref-tick {
+  position: absolute;
+  left: 25%;
+  top: 0;
+  height: 8px;
+  width: 2px;
+  transform: translateX(-50%);
+  border-left: 2px dashed var(--ink);
+}
+.f04 .f04-ref-label {
+  display: inline-block;
+  margin-left: 25%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f04 figcaption {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 48em) {
+  .f04 .f04-grid {
+    grid-template-columns: minmax(0, 18.5em) minmax(0, 1fr) auto;
+    column-gap: 16px;
+  }
+  .f04 .f04-hv {
+    grid-column: 2 / 4;
+    text-align: left;
+  }
+  .f04 .f04-rule {
+    margin: 8px 0 16px;
+  }
+  .f04 .f04-n1 {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0 0 16px;
+    align-self: center;
+  }
+  .f04 .f04-t1 {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0 0 16px;
+    align-self: center;
+  }
+  .f04 .f04-v1 {
+    grid-column: 3;
+    grid-row: 3;
+    margin: 0 0 16px;
+    align-self: center;
+  }
+  .f04 .f04-n2 {
+    grid-column: 1;
+    grid-row: 4;
+    margin: 0;
+    align-self: center;
+  }
+  .f04 .f04-t2 {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    align-self: center;
+  }
+  .f04 .f04-v2 {
+    grid-column: 3;
+    grid-row: 4;
+    margin: 0;
+    align-self: center;
+  }
+  .f04 .f04-cut {
+    display: none;
+  }
+  .f04 .f04-span {
+    display: block;
+    position: relative;
+    grid-column: 2;
+    grid-row: 3 / 5;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .f04 .f04-span-line {
+    position: absolute;
+    left: 25%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--canvas);
+    border-left: 2px dashed var(--ink);
+  }
+  .f04 .f04-ref {
+    grid-column: 2;
+    grid-row: 5;
+  }
+}
+</style>
+<div class="f04-grid">
+  <div class="f04-hm">모델</div>
+  <div class="f04-hv">보기만 본 정확도</div>
+  <div class="f04-rule" aria-hidden="true"></div>
+  <div class="f04-name f04-n1">Claude Haiku 4.5(문항을 거른 모델)</div>
+  <div class="f04-val f04-v1">0.204</div>
+  <div class="f04-track f04-t1">
+    <div class="f04-zero" aria-hidden="true"></div>
+    <div class="f04-bar f04-bar-base"></div>
+    <div class="f04-cut" aria-hidden="true"></div>
+  </div>
+  <div class="f04-name f04-n2">GPT-5.6</div>
+  <div class="f04-val f04-v2">0.515</div>
+  <div class="f04-track f04-t2">
+    <div class="f04-zero" aria-hidden="true"></div>
+    <div class="f04-bar f04-bar-hi"></div>
+    <div class="f04-cut" aria-hidden="true"></div>
+  </div>
+  <div class="f04-span" aria-hidden="true"><div class="f04-span-line"></div></div>
+  <div class="f04-ref">
+    <div class="f04-ref-tick" aria-hidden="true"></div>
+    <div class="f04-ref-label">우연 0.25</div>
+  </div>
+</div>
+<figcaption>우크라이나 법관 시험 8,128문항. 출처 Ovcharov 2026, Table 3.</figcaption>
+</figure>

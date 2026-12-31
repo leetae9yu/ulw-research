@@ -1,0 +1,201 @@
+<figure class="fig f10">
+<style>
+.f10, .f10 * { box-sizing: border-box; }
+.f10 { margin: 0; padding: 14px 12px; background: var(--canvas); color: var(--ink); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--hairline); font-size: 14px; line-height: 1.45; }
+.f10 .f10-overview { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--hairline); }
+.f10 .f10-track { position: relative; height: 42px; margin: 0 4px; }
+.f10 .f10-rail { position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--hairline); }
+.f10 .f10-tick { position: absolute; bottom: 8px; width: 4px; height: 14px; margin-left: -2px; }
+.f10 .f10-tick-up { bottom: 24px; }
+.f10 .f10-endpoints { display: flex; justify-content: space-between; gap: 8px; margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.f10 .f10-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--hairline); }
+.f10 .f10-leg-item { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.4; color: var(--ink); }
+.f10 .f10-swatch { width: 10px; height: 10px; flex: 0 0 10px; }
+.f10 .f10-head { display: grid; grid-template-columns: 70px 22px minmax(0, 1fr); align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid var(--ink-2); color: var(--ink-2); font-size: 14px; line-height: 1.4; font-weight: 600; }
+.f10 .f10-head-body { display: flex; justify-content: space-between; gap: 12px; min-width: 0; }
+.f10 .f10-list { display: block; }
+.f10 .f10-row { display: grid; grid-template-columns: 70px 22px minmax(0, 1fr); border-bottom: 1px solid var(--hairline); }
+.f10 .f10-row-last { border-bottom: 0; }
+.f10 .f10-date { padding: 9px 0; color: var(--ink-2); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.f10 .f10-spine { position: relative; }
+.f10 .f10-line { position: absolute; top: 0; bottom: -1px; left: 50%; width: 2px; margin-left: -1px; background: var(--hairline); }
+.f10 .f10-row-first .f10-line { top: 19px; }
+.f10 .f10-row-last .f10-line { bottom: auto; height: 19px; }
+.f10 .f10-node { position: relative; top: 14px; width: 10px; height: 10px; margin: 0 auto; }
+.f10 .f10-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-width: 0; padding: 8px 0; }
+.f10 .f10-name { color: var(--ink); font-size: 15px; line-height: 1.45; font-weight: 600; word-break: keep-all; }
+.f10 .f10-cap { display: inline-block; padding: 2px 8px; font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.f10 .f10-c-cls { background: var(--unk-bg); color: var(--unk-ink); border-left: 0; }
+.f10 .f10-c-knw { background: var(--canvas); color: var(--ink); border: 1px solid var(--ink); border-left-width: 3px; }
+.f10 .f10-c-rsn { background: var(--ok-bg); color: var(--ok-ink); border-left: 0; }
+.f10 .f10-c-tmp { background: var(--surface); color: var(--link); border: 1px solid var(--link); border-left-width: 3px; }
+.f10 .f10-c-rub { background: var(--part-bg); color: var(--part-ink); border-left: 0; }
+.f10 .f10-c-rsk { background: var(--no-bg); color: var(--no-ink); border-left: 0; }
+.f10 .f10-c-cns { background: var(--surface); color: var(--ink); border: 1px solid var(--hairline); border-left: 0; }
+.f10 .f10-m-cls { background: var(--unk-ink); }
+.f10 .f10-m-knw { background: var(--ink); }
+.f10 .f10-m-rsn { background: var(--ok-ink); }
+.f10 .f10-m-tmp { background: var(--link); }
+.f10 .f10-m-rub { background: var(--part-ink); }
+.f10 .f10-m-rsk { background: var(--no-ink); }
+.f10 .f10-m-cns { background: var(--canvas); border: 2px solid var(--ink-2); }
+.f10 .f10-missing { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+.f10 .f10-missing-label { margin-bottom: 10px; color: var(--ink-2); font-size: 14px; line-height: 1.45; font-weight: 600; }
+.f10 .f10-missing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+.f10 .f10-empty { display: flex; align-items: center; min-height: 48px; padding: 10px 12px; background: var(--canvas); border: 1.5px dashed var(--ink-2); color: var(--ink-2); font-size: 14px; line-height: 1.45; word-break: keep-all; }
+.f10 figcaption { margin-top: 14px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
+@media (min-width: 48em) {
+  .f10 { padding: 18px 16px; }
+  .f10 .f10-tick { width: 6px; margin-left: -3px; }
+  .f10 .f10-head, .f10 .f10-row { grid-template-columns: 80px 32px minmax(0, 1fr); }
+  .f10 .f10-head-body, .f10 .f10-body { display: grid; grid-template-columns: minmax(0, 1fr) 156px; align-items: center; gap: 16px; }
+  .f10 .f10-cap { justify-self: start; }
+  .f10 .f10-missing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+}
+</style>
+<div class="f10-overview" aria-hidden="true">
+  <div class="f10-track">
+    <div class="f10-rail"></div>
+    <div class="f10-tick f10-m-cls" style="left: 0%;"></div>
+    <div class="f10-tick f10-m-cls" style="left: 35.85%;"></div>
+    <div class="f10-tick f10-m-knw" style="left: 52.83%;"></div>
+    <div class="f10-tick f10-m-rsn" style="left: 62.26%;"></div>
+    <div class="f10-tick f10-m-rsn" style="left: 73.58%;"></div>
+    <div class="f10-tick f10-m-tmp" style="left: 77.36%;"></div>
+    <div class="f10-tick f10-m-rub" style="left: 79.25%;"></div>
+    <div class="f10-tick f10-tick-up f10-m-rsn" style="left: 79.25%;"></div>
+    <div class="f10-tick f10-m-tmp" style="left: 84.91%;"></div>
+    <div class="f10-tick f10-m-rsk" style="left: 88.68%;"></div>
+    <div class="f10-tick f10-m-cns" style="left: 92.45%;"></div>
+    <div class="f10-tick f10-m-tmp" style="left: 100%;"></div>
+  </div>
+  <div class="f10-endpoints">
+    <span>2022-06</span>
+    <span>2026-11</span>
+  </div>
+</div>
+<div class="f10-legend">
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-cls"></div><span>분류와 예측</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-knw"></div><span>지식과 시험</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-rsn"></div><span>근거를 준 추론</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-tmp"></div><span>시점과 개정</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-rub"></div><span>서술형과 루브릭</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-rsk"></div><span>업무의 위험</span></div>
+  <div class="f10-leg-item"><div class="f10-swatch f10-m-cns"></div><span>상담 답변</span></div>
+</div>
+<div class="f10-head">
+  <div>때</div>
+  <div></div>
+  <div class="f10-head-body">
+    <div>이름</div>
+    <div>재는 것</div>
+  </div>
+</div>
+<div class="f10-list">
+  <div class="f10-row f10-row-first">
+    <div class="f10-date">2022-06</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-cls"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">LBOX OPEN</div>
+      <div class="f10-cap f10-c-cls">분류와 예측</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2024-01</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-cls"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">보험 분쟁 조정</div>
+      <div class="f10-cap f10-c-cls">분류와 예측</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2024-10</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-knw"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">KBL</div>
+      <div class="f10-cap f10-c-knw">지식과 시험</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2025-03</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-rsn"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">PLAT</div>
+      <div class="f10-cap f10-c-rsn">근거를 준 추론</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2025-09</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-rsn"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">KoBLEX</div>
+      <div class="f10-cap f10-c-rsn">근거를 준 추론</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2025-11</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-tmp"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">KoLEG</div>
+      <div class="f10-cap f10-c-tmp">시점과 개정</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2025-12</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-rub"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">LEGIT</div>
+      <div class="f10-cap f10-c-rub">서술형과 루브릭</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2025-12</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-rsn"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">KCL</div>
+      <div class="f10-cap f10-c-rsn">근거를 준 추론</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2026-03</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-tmp"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">CALRK-Bench</div>
+      <div class="f10-cap f10-c-tmp">시점과 개정</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2026-05</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-rsk"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">TriBench-Ko</div>
+      <div class="f10-cap f10-c-rsk">업무의 위험</div>
+    </div>
+  </div>
+  <div class="f10-row">
+    <div class="f10-date">2026-07</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-cns"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">KoLegalQA</div>
+      <div class="f10-cap f10-c-cns">상담 답변</div>
+    </div>
+  </div>
+  <div class="f10-row f10-row-last">
+    <div class="f10-date">2026-11</div>
+    <div class="f10-spine"><div class="f10-line"></div><div class="f10-node f10-m-tmp"></div></div>
+    <div class="f10-body">
+      <div class="f10-name">중소기업 판정</div>
+      <div class="f10-cap f10-c-tmp">시점과 개정</div>
+    </div>
+  </div>
+</div>
+<div class="f10-missing">
+  <div class="f10-missing-label">찾지 못한 것</div>
+  <div class="f10-missing-grid">
+    <div class="f10-empty">보기만 보여 주는 검사</div>
+    <div class="f10-empty">학습 자료의 오염 측정</div>
+    <div class="f10-empty">사람이 푼 점수</div>
+  </div>
+</div>
+<figcaption>본문과 부록을 모두 읽은 자료입니다.</figcaption>
+</figure>

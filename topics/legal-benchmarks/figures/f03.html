@@ -1,0 +1,147 @@
+<figure class="fig f03">
+<style>
+.f03 {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.f03,
+.f03 * {
+  box-sizing: border-box;
+}
+.f03 .f03-chart {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.f03 .f03-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.f03 .f03-list {
+  display: flex;
+  flex-direction: column;
+}
+.f03 .f03-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.f03 .f03-row:last-child {
+  border-bottom: 0;
+}
+.f03 .f03-label {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.f03 .f03-track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 1.75rem;
+  background: var(--surface);
+  border-left: 1px solid var(--ink-2);
+}
+.f03 .f03-bar {
+  flex: 0 0 auto;
+  align-self: stretch;
+  background: var(--link);
+}
+.f03 .f03-bar-human {
+  width: 51%;
+  background: var(--ink-2);
+}
+.f03 .f03-bar-leak {
+  width: 56.07%;
+}
+.f03 .f03-bar-clean {
+  width: 61.62%;
+}
+.f03 .f03-bar-orig {
+  width: 62.27%;
+}
+.f03 .f03-val {
+  flex: 0 0 auto;
+  padding: 0.125rem 0.5rem;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.f03 figcaption {
+  margin-top: 0.625rem;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 48em) {
+  .f03 .f03-head {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .f03 .f03-row {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.625rem 0;
+  }
+  .f03 .f03-track {
+    min-height: 2rem;
+  }
+}
+</style>
+<div class="f03-chart">
+  <div class="f03-head">
+    <div>입력</div>
+    <div>Macro-F1</div>
+  </div>
+  <div class="f03-list">
+    <div class="f03-row">
+      <div class="f03-label">사람</div>
+      <div class="f03-track">
+        <div class="f03-bar f03-bar-human" aria-hidden="true"></div>
+        <span class="f03-val">51</span>
+      </div>
+    </div>
+    <div class="f03-row">
+      <div class="f03-label">유출 표현 200개만</div>
+      <div class="f03-track">
+        <div class="f03-bar f03-bar-leak" aria-hidden="true"></div>
+        <span class="f03-val">56.07</span>
+      </div>
+    </div>
+    <div class="f03-row">
+      <div class="f03-label">유출 표현을 지우고 다시 학습</div>
+      <div class="f03-track">
+        <div class="f03-bar f03-bar-clean" aria-hidden="true"></div>
+        <span class="f03-val">61.62</span>
+      </div>
+    </div>
+    <div class="f03-row">
+      <div class="f03-label">원래 자료로 학습</div>
+      <div class="f03-track">
+        <div class="f03-bar f03-bar-orig" aria-hidden="true"></div>
+        <span class="f03-val">62.27</span>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption>출처 Watson 외 2026, 3.1절과 3.4절. 사람의 값은 약 51입니다.</figcaption>
+</figure>

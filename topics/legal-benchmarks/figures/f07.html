@@ -1,0 +1,297 @@
+<figure class="fig f07">
+<style>
+.f07 {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.f07,
+.f07 * {
+  box-sizing: border-box;
+}
+.f07 .f07-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.f07 .f07-key-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.f07 .f07-swatch {
+  width: 16px;
+  height: 14px;
+  flex: 0 0 16px;
+}
+.f07 .f07-swatch-node {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 0;
+}
+.f07 .f07-swatch-limit {
+  background: var(--part-bg);
+  border: 1px solid var(--hairline);
+  border-left: 0;
+}
+.f07 .f07-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.f07 .f07-step {
+  display: flex;
+  flex-direction: column;
+}
+.f07 .f07-node-wrap {
+  display: flex;
+}
+.f07 .f07-node {
+  flex: 1;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-left: 0;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.f07 .f07-up,
+.f07 .f07-out {
+  display: none;
+}
+.f07 .f07-link {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding-left: 16px;
+}
+.f07 .f07-down {
+  width: 14px;
+  flex: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.f07 .f07-down-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--ink-2);
+}
+.f07 .f07-down-head {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: rotate(45deg);
+  margin-top: -6px;
+  margin-bottom: 3px;
+}
+.f07 .f07-limit-wrap {
+  flex: 1;
+  padding: 8px 0;
+  display: flex;
+}
+.f07 .f07-limit {
+  flex: 1;
+  background: var(--part-bg);
+  color: var(--part-ink);
+  border: 1px solid var(--hairline);
+  border-left: 0;
+  padding: 6px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.f07 figcaption {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+@media (min-width: 48em) {
+  .f07 .f07-chain {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 22px;
+    row-gap: 0;
+  }
+  .f07 .f07-step {
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-rows: minmax(4.5em, auto) 1fr;
+    grid-template-rows: subgrid;
+  }
+  .f07 .f07-node-wrap {
+    position: relative;
+  }
+  .f07 .f07-node {
+    display: flex;
+    align-items: center;
+    padding: 9px 8px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .f07 .f07-up {
+    display: block;
+    position: absolute;
+    top: 50%;
+    bottom: -1px;
+    left: calc(100% + 10px);
+    width: 9px;
+    border-top: 2px solid var(--ink-2);
+    border-left: 0;
+  }
+  .f07 .f07-up-head {
+    position: absolute;
+    top: -4.5px;
+    right: -0.5px;
+    width: 7px;
+    height: 7px;
+    border-top: 2px solid var(--ink-2);
+    border-right: 2px solid var(--ink-2);
+    transform: rotate(45deg);
+  }
+  .f07 .f07-link {
+    position: relative;
+    flex-direction: column;
+    gap: 0;
+    padding-left: 0;
+  }
+  .f07 .f07-down {
+    width: 100%;
+    flex: 0 0 20px;
+    height: 20px;
+  }
+  .f07 .f07-down-line {
+    min-height: 0;
+  }
+  .f07 .f07-limit-wrap {
+    padding: 0;
+    align-items: stretch;
+  }
+  .f07 .f07-limit {
+    padding: 7px 8px;
+  }
+  .f07 .f07-out {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 12px;
+    height: 44px;
+    border-right: 2px solid var(--ink-2);
+    border-bottom: 2px solid var(--ink-2);
+  }
+  .f07 .f07-step:last-child .f07-up,
+  .f07 .f07-step:last-child .f07-out {
+    display: none;
+  }
+}
+</style>
+<div class="f07-key">
+  <div class="f07-key-item"><div class="f07-swatch f07-swatch-node" aria-hidden="true"></div>시험 방식</div>
+  <div class="f07-key-item"><div class="f07-swatch f07-swatch-limit" aria-hidden="true"></div>드러난 한계</div>
+</div>
+<ol class="f07-chain">
+  <li class="f07-step">
+    <div class="f07-node-wrap">
+      <div class="f07-node">판결 결과 맞히기</div>
+      <div class="f07-up" aria-hidden="true"><div class="f07-up-head"></div></div>
+    </div>
+    <div class="f07-link">
+      <div class="f07-down" aria-hidden="true">
+        <div class="f07-down-line"></div>
+        <div class="f07-down-head"></div>
+      </div>
+      <div class="f07-limit-wrap">
+        <div class="f07-limit">판결문에 남은 결과의 흔적</div>
+      </div>
+      <div class="f07-out" aria-hidden="true"></div>
+    </div>
+  </li>
+  <li class="f07-step">
+    <div class="f07-node-wrap">
+      <div class="f07-node">객관식 시험</div>
+      <div class="f07-up" aria-hidden="true"><div class="f07-up-head"></div></div>
+    </div>
+    <div class="f07-link">
+      <div class="f07-down" aria-hidden="true">
+        <div class="f07-down-line"></div>
+        <div class="f07-down-head"></div>
+      </div>
+      <div class="f07-limit-wrap">
+        <div class="f07-limit">보기의 단서, 외운 답</div>
+      </div>
+      <div class="f07-out" aria-hidden="true"></div>
+    </div>
+  </li>
+  <li class="f07-step">
+    <div class="f07-node-wrap">
+      <div class="f07-node">서술형과 루브릭</div>
+      <div class="f07-up" aria-hidden="true"><div class="f07-up-head"></div></div>
+    </div>
+    <div class="f07-link">
+      <div class="f07-down" aria-hidden="true">
+        <div class="f07-down-line"></div>
+        <div class="f07-down-head"></div>
+      </div>
+      <div class="f07-limit-wrap">
+        <div class="f07-limit">채점의 믿음, 전문가의 비용</div>
+      </div>
+      <div class="f07-out" aria-hidden="true"></div>
+    </div>
+  </li>
+  <li class="f07-step">
+    <div class="f07-node-wrap">
+      <div class="f07-node">에이전트와 인용 확인</div>
+      <div class="f07-up" aria-hidden="true"><div class="f07-up-head"></div></div>
+    </div>
+    <div class="f07-link">
+      <div class="f07-down" aria-hidden="true">
+        <div class="f07-down-line"></div>
+        <div class="f07-down-head"></div>
+      </div>
+      <div class="f07-limit-wrap">
+        <div class="f07-limit">근거를 사람이 확인하는 비용</div>
+      </div>
+      <div class="f07-out" aria-hidden="true"></div>
+    </div>
+  </li>
+  <li class="f07-step">
+    <div class="f07-node-wrap">
+      <div class="f07-node">시점과 상담</div>
+      <div class="f07-up" aria-hidden="true"><div class="f07-up-head"></div></div>
+    </div>
+    <div class="f07-link">
+      <div class="f07-down" aria-hidden="true">
+        <div class="f07-down-line"></div>
+        <div class="f07-down-head"></div>
+      </div>
+      <div class="f07-limit-wrap">
+        <div class="f07-limit">결론은 맞고 추론은 절반</div>
+      </div>
+      <div class="f07-out" aria-hidden="true"></div>
+    </div>
+  </li>
+</ol>
+<figcaption>앞의 한계를 다루려고 나온 방식에서 다음 한계가 드러난 흐름입니다. 시기는 서로 겹칩니다.</figcaption>
+</figure>
