@@ -50,7 +50,7 @@ SITE_DESCRIPTION = "공개 자료로 조사한 보고서를 주제별로 모아 
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-FRONT_KEYS = {"title", "subtitle", "summary", "status", "created", "updated", "aliases"}
+FRONT_KEYS = {"title", "subtitle", "summary", "status", "created", "updated", "aliases", "unlisted"}
 STATUS_LABELS = {"draft": "작성 중"}
 DONE_LABEL = "완료"
 SOURCES_TITLE = "출처 목록"
@@ -112,6 +112,7 @@ class Topic:
     subtitle: str
     summary: str
     status: str | None
+    unlisted: bool
     body: str
 
 
@@ -163,7 +164,8 @@ def load_topics() -> list[Topic]:
         if status is not None and status not in STATUS_LABELS:
             sys.exit(f"build.py: {label}: status must be one of {sorted(STATUS_LABELS)} or empty")
         topics.append(Topic(folder.name, meta["created"], meta["updated"], aliases,
-                            meta["title"], meta["subtitle"], meta["summary"], status, body))
+                            meta["title"], meta["subtitle"], meta["summary"], status,
+                            meta.get("unlisted") == "true", body))
     if not topics:
         sys.exit("build.py: no topics found under topics/")
     owners: dict[str, str] = {}
@@ -602,7 +604,7 @@ def copy_files(topic: Topic, page_dir: Path) -> None:
 
 
 def render_page(topic: Topic, doc: Doc, content_html: str, sources_html: str) -> str:
-    return fill(TEMPLATE_PATH, {
+    page = fill(TEMPLATE_PATH, {
         "TITLE": esc(f"{topic.subtitle} · {topic.title}"),
         "TITLE_SUP": esc(topic.subtitle),
         "TITLE_MAIN": esc(topic.title),
@@ -615,6 +617,9 @@ def render_page(topic: Topic, doc: Doc, content_html: str, sources_html: str) ->
         "CONTENT": content_html,
         "SOURCES": sources_html,
     })
+    if topic.unlisted:
+        page = page.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)
+    return page
 
 
 def status_pill(topic: Topic) -> str:
@@ -624,6 +629,7 @@ def status_pill(topic: Topic) -> str:
 
 
 def render_index(topics: list[Topic]) -> str:
+    topics = [t for t in topics if not t.unlisted]
     items = []
     for topic in sorted(topics, key=lambda t: (t.updated, t.slug), reverse=True):
         items.append(
